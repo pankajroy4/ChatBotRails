@@ -1,0 +1,29 @@
+<h2>Tenant Details</h2>
+
+<div class="card">
+  <p><strong>Name:</strong> <%= @tenant.name %></p>
+  <p><strong>WABA ID:</strong> <%= @tenant.waba_id %></p>
+  <p><strong>Phone Number ID:</strong> <%= @tenant.phone_number_id %></p>
+  <p>
+    <strong>Access Token:</strong>
+    <span title="<%= @tenant.access_token %>">
+      <code>
+        <%= truncate(@tenant.access_token, length: 40) %>
+      </code>
+    </span>
+  </p>
+  <p>
+    <strong>Webhook Verify Token:</strong>
+    <span title="<%= @tenant.webhook_verify_token %>">
+      <code>
+      <%= truncate(@tenant.webhook_verify_token, length: 40) %>
+      </code>
+    </span>
+  </p>
+</div>
+
+<div class="actions">
+  <%= link_to "⬅ Back", api_v1_admin_tenants_path, class: "btn secondary" %>
+  <%= link_to "✏️ Edit", edit_api_v1_admin_tenant_path(@tenant), class: "btn" %>
+  <%= link_to "Catalogs", api_v1_admin_tenant_catalogs_path(@tenant), class: "btn" %>
+</div>

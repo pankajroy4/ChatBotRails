@@ -1,0 +1,13 @@
+<h2>Edit Catalog</h2>
+
+<%= form_with model: [:api, :v1, :admin, @tenant, @catalog], local: true, html: { class: "card form-card" } do |f| %>
+  <div class="field">
+    <%= f.label :name, "Catalog Name", class: "label-text" %>
+    <%= f.text_field :name, required: true %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Update Catalog", class: "btn" %>
+    <%= link_to "Back", api_v1_admin_tenant_catalogs_path(@tenant), class: "btn-link" %>
+  </div>
+<% end %>

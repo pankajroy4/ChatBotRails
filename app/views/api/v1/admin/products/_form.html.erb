@@ -1,0 +1,40 @@
+<%= form_with model: [:api, :v1, :admin, @tenant, @catalog, @product], html: { class: "card form-card" } do |f| %>
+  <div class="field">
+    <%= f.label :name, class: "label-text" %>
+    <%= f.text_field :name, required: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :description, class: "label-text" %>
+    <%= f.text_area :description, rows: 3 %>
+  </div>
+
+  <div class="field">
+    <%= f.label :price_in_rupees, "Price (INR)", class: "label-text" %>
+    <%= f.number_field :price_in_rupees, step: 0.01 %>
+  </div>
+
+  <div class="field">
+    <%= f.label :currency, class: "label-text" %>
+    <%= f.text_field :currency, value: "INR" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :availability, class: "label-text" %>
+    <%= f.text_field :availability, value: "in stock" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :image_url, "Image URL", class: "label-text" %>
+    <%= f.text_field :image_url, placeholder: "https://..." %>
+  </div>
+
+  <div class="field">
+    <%= f.label :retailer_id, "Retailer ID", class: "label-text" %>
+    <%= f.text_field :retailer_id, placeholder: "fd748hds8y32 .." %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit class: "btn" %>
+  </div>
+<% end %>

@@ -1,0 +1,12 @@
+<h2>Create Catalog</h2>
+
+<%= form_with model: [:api, :v1, :admin, @tenant, @catalog], local: true, html: { class: "card form-card" } do |f| %>
+  <div class="field">
+    <%= f.label :name, "Catalog Name", class: "label-text" %>
+    <%= f.text_field :name, required: true, placeholder: "e.g. PurePani Dairy" %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Create Catalog", class: "btn" %>
+  </div>
+<% end %>

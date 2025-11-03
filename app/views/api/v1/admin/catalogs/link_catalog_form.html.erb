@@ -1,0 +1,16 @@
+<h2>Link Catalog to WhatsApp Business Account</h2>
+
+<%= form_with url: link_catalog_api_v1_admin_tenant_catalogs_path(@tenant), local: true, html: { class: "card form-card" } do |f| %>
+
+  <div class="field">
+    <%= f.label :catalog_id, "Select Catalog to Link", class: "label-text" %>
+    <%= select_tag "link[catalog_id]",
+      options_for_select(@catalogs.map { |c| ["#{c.name} — #{c.whatsapp_catalog_id}", c.whatsapp_catalog_id] }),
+      include_blank: "-- Choose catalog --",
+      required: true %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Link Catalog", class: "btn" %>
+  </div>
+<% end %>

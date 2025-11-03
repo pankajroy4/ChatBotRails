@@ -1,0 +1,16 @@
+<h2>Products in <%= @catalog.name %></h2>
+
+<div class="actions">
+  <%= link_to "Add Product", new_api_v1_admin_tenant_catalog_product_path(@tenant, @catalog), class: "btn" %>
+  <%= link_to "Back to Catalogs", api_v1_admin_tenant_catalogs_path(@catalog.tenant), class: "btn-link" %>
+</div>
+
+<ul class="product-list">
+  <% @products.each do |p| %>
+    <li>
+      <strong><%= p.name %></strong> — <%= (p.price_in_rupees) %> <%= p.currency %>
+      <%= link_to "Edit", edit_api_v1_admin_tenant_catalog_product_path(@tenant, @catalog, p), class: "small-link" %>
+      <%= link_to "Delete", api_v1_admin_tenant_catalog_product_path(@tenant, @catalog, p), data: { turbo_method: :delete, confirm: "Are you sure?" }, class: "small-link" %>
+    </li>
+  <% end %>
+</ul>

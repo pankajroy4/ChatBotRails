@@ -1,0 +1,33 @@
+<h2>All Tenants</h2>
+<div class="actions">
+  <%= link_to "New Tenant", new_api_v1_admin_tenant_path, class: "btn" %>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>WABA ID</th>
+      <th>Phone Number ID</th>
+      <th>Verify Token</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @tenants.each do |tenant| %>
+      <tr>
+        <td><%= tenant.name %></td>
+        <td><%= tenant.waba_id %></td>
+        <td><%= tenant.phone_number_id %></td>
+        <td title="<%= tenant.webhook_verify_token %>">
+          <%= truncate(tenant.webhook_verify_token, length: 20) %>
+        </td>
+        <td>
+          <%= link_to "👁️ View", api_v1_admin_tenant_path(tenant), class: "btn small secondary" %>
+          <%= link_to "✏️ Edit", edit_api_v1_admin_tenant_path(tenant), class: "btn small" %>
+          <%= link_to "🗑️ Delete", api_v1_admin_tenant_path(tenant), method: :delete, data: { confirm: "Are you sure?" }, class: "btn danger small" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

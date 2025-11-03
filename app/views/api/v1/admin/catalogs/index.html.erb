@@ -1,0 +1,17 @@
+<h2>Catalogs for <%= @tenant.name %></h2>
+
+<div class="actions">
+  <%= link_to "New Catalog", new_api_v1_admin_tenant_catalog_path(@tenant), class: "btn" %>
+  <%= link_to "Link Catalog", link_catalog_api_v1_admin_tenant_catalogs_path(@tenant), class: "btn-link" %>
+</div>
+
+<ul class="catalog-list">
+  <% @catalogs.each do |cat| %>
+    <li>
+      <strong><%= cat.name %></strong> — <code><%= cat.whatsapp_catalog_id %></code>
+      <%= link_to "Edit", edit_api_v1_admin_tenant_catalog_path(@tenant, cat), class: "small-link" %>
+      <%= link_to "Products", api_v1_admin_tenant_catalog_products_path(@tenant, cat), class: "small-link" %>
+      <%= link_to "Delete", api_v1_admin_tenant_catalog_path(@tenant, cat), data: { turbo_method: :delete, confirm: "Are you sure?" }, class: "small-link" %>
+    </li>
+  <% end %>
+</ul>
